@@ -1,0 +1,3 @@
+com.epam.digital.data.platform.starter.logger.AspectBasedLoggingAutoConfiguration
+com.epam.digital.data.platform.starter.logger.PrimaryUrlLoggingAutoConfiguration
+com.epam.digital.data.platform.starter.logger.LogbookInfoLoggingAutoConfiguration
