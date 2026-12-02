@@ -17,8 +17,9 @@
 package com.epam.digital.data.platform.starter.logger.logbook;
 
 import java.io.IOException;
+
 import org.slf4j.MDC;
-import org.springframework.lang.NonNull;
+import org.jspecify.annotations.NonNull;
 import org.zalando.logbook.Correlation;
 import org.zalando.logbook.HttpRequest;
 import org.zalando.logbook.HttpResponse;

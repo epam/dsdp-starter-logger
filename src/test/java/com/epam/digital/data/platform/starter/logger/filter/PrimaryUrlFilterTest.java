@@ -27,16 +27,16 @@ import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
-import org.junit.Test;
-import org.junit.runner.RunWith;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.ArgumentCaptor;
 import org.mockito.Captor;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
-import org.mockito.junit.MockitoJUnitRunner;
+import org.mockito.junit.jupiter.MockitoExtension;
 
-@RunWith(MockitoJUnitRunner.class)
-public class PrimaryUrlFilterTest {
+@ExtendWith(MockitoExtension.class)
+class PrimaryUrlFilterTest {
 
   private static final String URL = "url";
 
@@ -53,7 +53,7 @@ public class PrimaryUrlFilterTest {
   private PrimaryUrlFilter primaryUrlFilter;
 
   @Test
-  public void testHttpRequestHasHeader() throws ServletException, IOException {
+  void testHttpRequestHasHeader() throws ServletException, IOException {
     when(httpServletRequest.getHeader(PrimaryUrlFilter.PRIMARY_URL_REQUEST_HEADER))
         .thenReturn(URL);
 
@@ -63,7 +63,7 @@ public class PrimaryUrlFilterTest {
   }
 
   @Test
-  public void testHttpRequestHasNotHeader() throws ServletException, IOException {
+  void testHttpRequestHasNotHeader() throws ServletException, IOException {
     when(httpServletRequest.getRequestURL()).thenReturn(new StringBuffer(URL));
 
     primaryUrlFilter.doFilterInternal(httpServletRequest, servletResponse, filterChain);

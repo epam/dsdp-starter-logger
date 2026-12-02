@@ -21,6 +21,7 @@ import feign.Request;
 import feign.Response;
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
+import org.jspecify.annotations.NullMarked;
 import org.zalando.logbook.Logbook;
 
 import java.io.IOException;
@@ -29,6 +30,7 @@ import java.io.IOException;
  * Base Feign client that logs every request and response using Logbook.
  */
 @RequiredArgsConstructor
+@NullMarked
 public class DelegatingLogbookFeignClient implements Client {
 
   @Getter

@@ -20,7 +20,7 @@ package com.epam.digital.data.platform.starter.logger.annotation;
 import com.epam.digital.data.platform.starter.logger.LogbookInfoLoggingAutoConfiguration;
 import com.epam.digital.data.platform.starter.logger.feign.DelegatingLogbookFeignClient;
 import feign.Client;
-import feign.okhttp.OkHttpClient;
+import feign.hc5.ApacheHttp5Client;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -47,17 +47,17 @@ class FeignLogbookIT {
   @Test
   @DisplayName("Should configure Feign client as DelegatingLogbookFeignClient with OkHttpClient delegate")
   void testClientIsNeededType() {
-    // Check that client is not null
+    // Check that a client is not null
     assertNotNull(client, "Feign client should be configured and injected");
 
-    // Verify client is of correct wrapper type
+    // Verify the client is of a correct wrapper type
     assertInstanceOf(DelegatingLogbookFeignClient.class, client,
         "Expected client to be DelegatingLogbookFeignClient but was: " + client.getClass().getSimpleName());
 
-    // Verify delegate is of correct underlying type
+    // Verify the delegate is of a correct underlying type
     var delegate = ((DelegatingLogbookFeignClient) client).getDelegate();
-    assertInstanceOf(OkHttpClient.class, delegate,
-        "Expected delegate to be OkHttpClient but was: " + delegate.getClass().getSimpleName());
+    assertInstanceOf(ApacheHttp5Client.class, delegate,
+        "Expected delegate to be ApacheHttp5Client but was: " + delegate.getClass().getSimpleName());
   }
 
   @SpringBootConfiguration
@@ -66,7 +66,7 @@ class FeignLogbookIT {
 
     @Bean
     public Client feignClient() {
-      return Mockito.mock(OkHttpClient.class);
+      return Mockito.mock(ApacheHttp5Client.class);
     }
   }
 }

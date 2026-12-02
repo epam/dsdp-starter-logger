@@ -1,0 +1,2 @@
+org.springframework.boot.EnvironmentPostProcessor=\
+  com.epam.digital.data.platform.starter.logger.StacktraceEnvironmentPostProcessor

@@ -8,7 +8,13 @@
         locationInfoEnabled="true"
         stackTraceEnabled="true"
         maxStringLength="64000"
-      />
+      >
+        <EventTemplateAdditionalField
+          key="exception"
+          format="JSON"
+          value='{"type":{"$resolver":"exception","field":"className"},"message":{"$resolver":"exception","field":"message","stringified":true},"stacktrace":{"$resolver":"exceptionPattern","pattern":"%ex{${sys:ddm.logging.stacktrace.max-entry-count:-full}}"}}'
+        />
+      </JsonTemplateLayout>
     </Console>
   </Appenders>
   <Loggers>

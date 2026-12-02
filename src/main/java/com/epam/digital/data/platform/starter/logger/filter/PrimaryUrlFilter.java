@@ -16,21 +16,21 @@
 
 package com.epam.digital.data.platform.starter.logger.filter;
 
+import jakarta.servlet.FilterChain;
+import jakarta.servlet.ServletException;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletRequestWrapper;
+import jakarta.servlet.http.HttpServletResponse;
+import org.jspecify.annotations.NullMarked;
+import org.springframework.http.HttpHeaders;
+import org.springframework.web.filter.OncePerRequestFilter;
+
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Enumeration;
 import java.util.HashSet;
 import java.util.Objects;
-
-import jakarta.servlet.FilterChain;
-import jakarta.servlet.ServletException;
-import jakarta.servlet.http.HttpServletRequest;
-import jakarta.servlet.http.HttpServletRequestWrapper;
-import jakarta.servlet.http.HttpServletResponse;
-import org.springframework.http.HttpHeaders;
-import org.springframework.lang.NonNull;
-import org.springframework.web.filter.OncePerRequestFilter;
 
 /**
  * Request filter that checks if there is present X-Primary-Request-URL header and adds it if it
@@ -41,10 +41,11 @@ public class PrimaryUrlFilter extends OncePerRequestFilter {
   public static final String PRIMARY_URL_REQUEST_HEADER = "X-Primary-Request-URL";
 
   @Override
+  @NullMarked
   public void doFilterInternal(
-      @NonNull HttpServletRequest request,
-      @NonNull HttpServletResponse response,
-      @NonNull FilterChain chain) throws IOException, ServletException {
+      HttpServletRequest request,
+      HttpServletResponse response,
+      FilterChain chain) throws IOException, ServletException {
     if (Objects.nonNull(request.getHeader(PRIMARY_URL_REQUEST_HEADER))) {
       chain.doFilter(request, response);
       return;
@@ -58,7 +59,7 @@ public class PrimaryUrlFilter extends OncePerRequestFilter {
   }
 
   /**
-   * Wrapper class that is used for adding custom string headers to current servlet request.
+   * Wrapper class that is used for adding custom string headers to the current servlet request.
    * <p>
    * {@link HttpServletRequestWrapper#getIntHeader(String)} and {@link
    * HttpServletRequestWrapper#getDateHeader(String)}} won't see custom headers until overriding.
@@ -84,7 +85,7 @@ public class PrimaryUrlFilter extends OncePerRequestFilter {
 
     @Override
     public Enumeration<String> getHeaderNames() {
-      var keySet = new HashSet<>(customHttpHeaders.keySet());
+      var keySet = new HashSet<>(customHttpHeaders.headerNames());
       keySet.addAll(Collections.list(super.getHeaderNames()));
 
       return Collections.enumeration(keySet);
@@ -93,7 +94,7 @@ public class PrimaryUrlFilter extends OncePerRequestFilter {
     @Override
     public Enumeration<String> getHeaders(String name) {
       var superHeaders = super.getHeaders(name);
-      if (!customHttpHeaders.containsKey(name)) {
+      if (!customHttpHeaders.containsHeader(name)) {
         return superHeaders;
       }
       var list = Objects.nonNull(superHeaders) ?

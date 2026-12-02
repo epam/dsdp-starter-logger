@@ -19,12 +19,15 @@ package com.epam.digital.data.platform.starter.logger;
 import com.epam.digital.data.platform.starter.logger.filter.PrimaryUrlFilter;
 import jakarta.servlet.DispatcherType;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnClass;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.boot.web.servlet.FilterRegistrationBean;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.web.filter.OncePerRequestFilter;
 
 @Configuration
+@ConditionalOnClass({FilterRegistrationBean.class, OncePerRequestFilter.class})
 @ConditionalOnProperty(prefix = "platform.logging.primary-url", name = "enabled")
 public class PrimaryUrlLoggingAutoConfiguration {
 

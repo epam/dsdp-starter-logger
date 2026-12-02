@@ -1,5 +1,5 @@
 /*
- * Copyright 2021 EPAM Systems.
+ * Copyright 2025 EPAM Systems.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -14,18 +14,26 @@
  * limitations under the License.
  */
 
-package com.epam.digital.data.platform.starter.logger.annotation;
 
-import java.lang.annotation.ElementType;
-import java.lang.annotation.Retention;
-import java.lang.annotation.RetentionPolicy;
-import java.lang.annotation.Target;
+package com.epam.digital.data.platform.starter.logger.logbook;
+
+import lombok.extern.slf4j.Slf4j;
+import org.jspecify.annotations.NullMarked;
+import org.zalando.logbook.HttpRequest;
+import org.zalando.logbook.HttpResponse;
+import org.zalando.logbook.Strategy;
 
 /**
- * @deprecated This annotation is deprecated.
+ * Logbook {@link Strategy} that logs request bodies.
  */
-@Target({ElementType.METHOD, ElementType.PARAMETER})
-@Retention(RetentionPolicy.RUNTIME)
-@Deprecated
-public @interface Confidential {
+@Slf4j
+@NullMarked
+public class WithRequestBodyStrategy extends AbstractStrategy {
+
+  @Override
+  public HttpResponse process(
+      HttpRequest request,
+      HttpResponse response) {
+    return response;
+  }
 }

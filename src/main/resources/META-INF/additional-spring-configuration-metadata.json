@@ -1,0 +1,39 @@
+{
+  "properties": [
+    {
+      "name": "logbook.feign.enabled",
+      "type": "java.lang.Boolean",
+      "description": "Enable or disable Zalando Logbook for Feign clients.",
+      "defaultValue": false
+    },
+    {
+      "name": "logbook.http-log-writer",
+      "type": "java.lang.String",
+      "description": "Logbook HTTP log writer to use. Use 'default' to enable the DefaultHttpLogFormatter.",
+      "defaultValue": "default"
+    },
+    {
+      "name": "logbook.info-logging.enabled",
+      "type": "java.lang.Boolean",
+      "description": "Enable or disable Logbook HTTP log writer at INFO level instead of the default TRACE level.",
+      "defaultValue": false
+    },
+    {
+      "name": "platform.logging.primary-url.enabled",
+      "type": "java.lang.Boolean",
+      "description": "Enable or disable the PrimaryUrlFilter that reads the X-Primary-Request-URL header and adds it to MDC.",
+      "defaultValue": false
+    },
+    {
+      "name": "platform.logging.stacktrace.max-entry-count",
+      "type": "java.lang.Integer",
+      "description": "Maximum number of stack trace frames written to structured JSON logs. When not set, the full stacktrace is logged."
+    },
+    {
+      "name": "platform.logging.primary-url.filter-order",
+      "type": "java.lang.Integer",
+      "description": "Order of the PrimaryUrlFilter in the filter chain.",
+      "defaultValue": -2147483644
+    }
+  ]
+}

@@ -1,1 +1,3 @@
-logbook.feign.enabled: true
+logbook:
+  feign:
+    enabled: true

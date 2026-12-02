@@ -17,16 +17,19 @@
 package com.epam.digital.data.platform.starter.logger.feign;
 
 import feign.Request;
+import org.jspecify.annotations.NullMarked;
+import org.zalando.logbook.HttpRequest;
+import org.zalando.logbook.Origin;
+
 import java.net.URI;
 import java.util.Objects;
 import java.util.Optional;
-import org.zalando.logbook.HttpRequest;
-import org.zalando.logbook.Origin;
 
 /**
  * Logbook representation of Feign request. Used for Logbook HTTP logging
  */
-public class FeignLogbookHttpRequest extends BaseFeignLogbookHttpEntity implements HttpRequest {
+@NullMarked
+public final class FeignLogbookHttpRequest extends BaseFeignLogbookHttpEntity implements HttpRequest {
 
   private final Request request;
   private final URI requestUri;

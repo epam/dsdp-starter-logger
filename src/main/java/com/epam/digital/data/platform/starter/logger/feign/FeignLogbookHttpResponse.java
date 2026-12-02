@@ -17,16 +17,19 @@
 package com.epam.digital.data.platform.starter.logger.feign;
 
 import feign.Response;
-import java.io.IOException;
-import java.util.Objects;
 import lombok.Getter;
+import org.jspecify.annotations.NullMarked;
 import org.zalando.logbook.HttpResponse;
 import org.zalando.logbook.Origin;
+
+import java.io.IOException;
+import java.util.Objects;
 
 /**
  * Logbook representation of Feign response. Used for Logbook HTTP logging
  */
-public class FeignLogbookHttpResponse extends BaseFeignLogbookHttpEntity implements HttpResponse {
+@NullMarked
+public final class FeignLogbookHttpResponse extends BaseFeignLogbookHttpEntity implements HttpResponse {
 
   @Getter
   private Response response;
@@ -56,7 +59,7 @@ public class FeignLogbookHttpResponse extends BaseFeignLogbookHttpEntity impleme
   @Override
   public HttpResponse withBody() throws IOException {
     this.withBody = true;
-    if (Objects.isNull(this.responseBody) && Objects.nonNull(this.response.body())) {
+    if (this.responseBody.length == 0 && Objects.nonNull(this.response.body())) {
       this.responseBody = this.response.body().asInputStream().readAllBytes();
       this.response = this.response.toBuilder().body(responseBody).build();
     }

@@ -16,25 +16,27 @@
 
 package com.epam.digital.data.platform.starter.logger;
 
-import com.epam.digital.data.platform.starter.logger.feign.DelegatingLogbookFeignClient;
+import com.epam.digital.data.platform.starter.logger.logbook.FilteringStrategyDecorator;
 import com.epam.digital.data.platform.starter.logger.logbook.InfoHttpLogWriter;
 import com.epam.digital.data.platform.starter.logger.logbook.RequestBodyOnDebugStrategy;
+import com.epam.digital.data.platform.starter.logger.logbook.WithRequestBodyStrategy;
 import com.epam.digital.data.platform.starter.logger.logbook.WithoutBodyStrategyImpl;
-import feign.Client;
+import com.epam.digital.data.platform.starter.logger.logbook.config.LogbookStrategyProperties;
+import java.util.Collections;
+import java.util.List;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.boot.autoconfigure.condition.ConditionalOnMissingBean;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
+import org.springframework.boot.context.properties.EnableConfigurationProperties;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
-import org.springframework.context.annotation.Primary;
 import org.zalando.logbook.HttpLogFormatter;
 import org.zalando.logbook.HttpLogWriter;
-import org.zalando.logbook.Logbook;
 import org.zalando.logbook.Strategy;
 import org.zalando.logbook.core.DefaultHttpLogFormatter;
 
 @Slf4j
 @Configuration
+@EnableConfigurationProperties(LogbookStrategyProperties.class)
 public class LogbookInfoLoggingAutoConfiguration {
 
   @Bean
@@ -45,14 +47,26 @@ public class LogbookInfoLoggingAutoConfiguration {
 
   @Bean
   @ConditionalOnProperty(prefix = "logbook", name = "strategy", havingValue = "request-body-on-debug")
-  public Strategy strategy() {
-    return new RequestBodyOnDebugStrategy();
+  public Strategy requestBodyOnDebugStrategy(LogbookStrategyProperties properties) {
+    return createFilteredStrategy(new RequestBodyOnDebugStrategy(),
+        "request-body-on-debug",
+        properties);
   }
 
   @Bean
   @ConditionalOnProperty(prefix = "logbook", name = "strategy", havingValue = "without-body")
-  public Strategy withoutBodyStrategy() {
-    return new WithoutBodyStrategyImpl();
+  public Strategy withoutBodyStrategy(LogbookStrategyProperties properties) {
+    return createFilteredStrategy(new WithoutBodyStrategyImpl(),
+        "without-body",
+        properties);
+  }
+
+  @Bean
+  @ConditionalOnProperty(prefix = "logbook", name = "strategy", havingValue = "with-request-body")
+  public Strategy withRequestBodyStrategy(LogbookStrategyProperties properties) {
+    return createFilteredStrategy(new WithRequestBodyStrategy(),
+        "with-request-body",
+        properties);
   }
 
   @Bean
@@ -61,17 +75,16 @@ public class LogbookInfoLoggingAutoConfiguration {
     return new DefaultHttpLogFormatter();
   }
 
-  @Bean
-  @ConditionalOnMissingBean(Client.class)
-  @ConditionalOnProperty(prefix = "logbook.feign", name = "enabled")
-  public Client client() {
-    return new Client.Default(null, null);
-  }
+  private Strategy createFilteredStrategy(Strategy baseStrategy,
+      String strategyName,
+      LogbookStrategyProperties properties) {
+    List<LogbookStrategyProperties.PathConfig> pathConfigs;
+    if (properties.getStrategyPredicate() == null) {
+      pathConfigs = Collections.emptyList();
+    } else {
+      pathConfigs = properties.getStrategyPredicate().getOrDefault(strategyName, Collections.emptyList());
+    }
 
-  @Bean
-  @Primary
-  @ConditionalOnProperty(prefix = "logbook.feign", name = "enabled")
-  public DelegatingLogbookFeignClient delegatingLogbookFeignClient(Client originalClient, Logbook logbook) {
-    return new DelegatingLogbookFeignClient(originalClient, logbook);
+    return new FilteringStrategyDecorator(baseStrategy, pathConfigs);
   }
 }
